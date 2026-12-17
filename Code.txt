@@ -1,0 +1,135 @@
+/**
+ * Genes Moda Pedidos: el "cerebro" de tu app.
+ * Este código vive dentro de tu planilla de Google (Extensiones > Apps Script).
+ * Guarda, lee y borra pedidos en la pestaña "Pedidos", y revisa la clave
+ * que escribiste en la pestaña "Ajustes", celda B2.
+ *
+ * Si cambias la clave en la planilla, no hace falta volver a implementar.
+ * Si cambias ESTE código, ve a Implementar > Gestionar implementaciones,
+ * toca el lápiz, elige "Nueva versión" y luego Implementar.
+ */
+
+const HOJA = 'Pedidos';
+const AJUSTES = 'Ajustes';
+const ZONA = 'America/Santiago';
+const COLS = ['id', 'cliente', 'telefono', 'camiseta', 'talla', 'cantidad', 'personalizacion',
+  'precio', 'abono', 'fecha', 'hora', 'direccion', 'linkMapa', 'estado', 'notas',
+  'creadoPor', 'creado', 'editado', 'entregadoEn'];
+const ESTADOS = ['pendiente', 'produccion', 'listo', 'entregado'];
+const MAX_FALLOS = 10;      // intentos de clave mala antes de bloquear
+const BLOQUEO_SEG = 600;    // 10 minutos
+
+// Si abres la dirección en el navegador, ves este mensaje: sirve para probar.
+function doGet() {
+  return ContentService.createTextOutput('La app de pedidos de Genes Moda está funcionando.');
+}
+
+function doPost(e) {
+  let res;
+  try {
+    const cuerpo = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    res = atender(cuerpo);
+  } catch (err) {
+    res = { ok: false, error: 'servidor', detalle: String(err) };
+  }
+  return ContentService.createTextOutput(JSON.stringify(res)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function atender(b) {
+  const libro = SpreadsheetApp.getActive();
+  const cache = CacheService.getScriptCache();
+  const fallos = Number(cache.get('fallos') || 0);
+  if (fallos >= MAX_FALLOS) return { ok: false, error: 'bloqueado' };
+
+  const ajustes = libro.getSheetByName(AJUSTES);
+  const clave = ajustes ? String(ajustes.getRange('B2').getDisplayValue()).trim() : '';
+  if (clave.length < 4) return { ok: false, error: 'sin_clave' };
+  if (String(b.clave || '').trim() !== clave) {
+    cache.put('fallos', String(fallos + 1), BLOQUEO_SEG);
+    return { ok: false, error: 'clave' };
+  }
+
+  const hoja = libro.getSheetByName(HOJA);
+  if (!hoja) return { ok: false, error: 'sin_hoja' };
+  if (b.accion === 'listar') return { ok: true, pedidos: leer(hoja) };
+
+  const candado = LockService.getScriptLock();
+  candado.waitLock(20000);
+  try {
+    if (b.accion === 'guardar') guardar(hoja, b.pedido || {}, String(b.quien || ''));
+    else if (b.accion === 'borrar') borrar(hoja, String(b.id || ''));
+    else return { ok: false, error: 'accion' };
+    SpreadsheetApp.flush();
+    return { ok: true, pedidos: leer(hoja) };
+  } finally {
+    candado.releaseLock();
+  }
+}
+
+function ahora() { return Utilities.formatDate(new Date(), ZONA, 'yyyy-MM-dd HH:mm'); }
+
+function texto(v, col) {
+  if (v instanceof Date) {
+    if (col === 'fecha') return Utilities.formatDate(v, ZONA, 'yyyy-MM-dd');
+    if (col === 'hora') return Utilities.formatDate(v, ZONA, 'HH:mm');
+    return Utilities.formatDate(v, ZONA, 'yyyy-MM-dd HH:mm');
+  }
+  return v == null ? '' : String(v);
+}
+
+function leer(hoja) {
+  const filas = hoja.getLastRow();
+  if (filas < 2) return [];
+  const datos = hoja.getRange(2, 1, filas - 1, COLS.length).getValues();
+  const lista = [];
+  datos.forEach(fila => {
+    const p = {};
+    COLS.forEach((c, i) => { p[c] = texto(fila[i], c); });
+    if (p.id) lista.push(p);
+  });
+  return lista;
+}
+
+function filaDe(hoja, id) {
+  const filas = hoja.getLastRow();
+  if (!id || filas < 2) return -1;
+  const ids = hoja.getRange(2, 1, filas - 1, 1).getDisplayValues();
+  for (let i = 0; i < ids.length; i++) if (ids[i][0] === id) return i + 2;
+  return -1;
+}
+
+function limpio(v) {
+  let s = (v == null ? '' : String(v)).slice(0, 500);
+  if (/^[=@]/.test(s)) s = "'" + s;   // que nada se lea como fórmula
+  return s;
+}
+
+function guardar(hoja, p, quien) {
+  const id = String(p.id || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 40);
+  if (!id) throw new Error('Pedido sin id');
+  if (ESTADOS.indexOf(p.estado) < 0) p.estado = 'pendiente';
+  const fila = filaDe(hoja, id);
+  let antes = {};
+  if (fila > 0) {
+    const v = hoja.getRange(fila, 1, 1, COLS.length).getValues()[0];
+    COLS.forEach((c, i) => { antes[c] = texto(v[i], c); });
+  }
+  const t = ahora();
+  const n = {};
+  COLS.forEach(c => { n[c] = p[c]; });
+  n.id = id;
+  n.creado = antes.creado || p.creado || t;
+  n.creadoPor = antes.creadoPor || p.creadoPor || quien;
+  n.editado = t;
+  n.entregadoEn = p.estado === 'entregado' ? (antes.entregadoEn || p.entregadoEn || t) : '';
+  const valores = [COLS.map(c => limpio(n[c]))];
+  const destino = fila > 0 ? fila : hoja.getLastRow() + 1;
+  const rango = hoja.getRange(destino, 1, 1, COLS.length);
+  rango.setNumberFormat('@');
+  rango.setValues(valores);
+}
+
+function borrar(hoja, id) {
+  const fila = filaDe(hoja, id);
+  if (fila > 0) hoja.deleteRow(fila);
+}
