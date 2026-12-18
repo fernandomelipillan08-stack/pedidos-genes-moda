@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Haz tu pedido · Genes Moda</title>
+<meta name="description" content="Elige tu camiseta de fútbol, tu talla y cuándo quieres recibirla. Genes Moda, Puerto Montt.">
+<meta name="theme-color" content="#0f4d2e">
+<meta property="og:title" content="Haz tu pedido · Genes Moda">
+<meta property="og:description" content="Camisetas de fútbol con delivery en Puerto Montt. Elige tu camiseta y tu talla.">
+<meta property="og:image" content="fotos/colo-visita.webp">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{--pitch:#0f4d2e;--pitch2:#0a3a22;--red:#e23a2c;--ink:#16201a;--mut:#5b665e;--line:#dfe5df;--card:#ffffff;--bg:#f3f5f1;--soft:#eef3ee;--ok:#13844a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+
+/* cabecera */
+.nav{position:sticky;top:0;z-index:20;background:var(--pitch);color:#fff;border-bottom:3px solid var(--red)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px}
+.logo{font-family:"Alfa Slab One",serif;font-size:22px;letter-spacing:.3px;text-decoration:none;color:#fff}
+.logo span{color:var(--red);background:#fff;padding:0 6px;border-radius:4px;margin-left:4px}
+.nav a.wa{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:700;font-size:14px;background:rgba(255,255,255,.12);border-radius:999px;padding:7px 12px}
+.hero{background:linear-gradient(160deg,var(--pitch) 0%,var(--pitch2) 100%);color:#fff;padding:26px 0 70px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;bottom:-80px;width:280px;height:280px;border-radius:50%;border:3px solid rgba(255,255,255,.08)}
+.hero .tag{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:13px;border-radius:4px;padding:3px 10px;margin-bottom:10px}
+.hero h1{font-size:clamp(30px,7vw,48px)}
+.hero p{margin:10px 0 0;max-width:34em;opacity:.9;font-size:17px}
+.pasos{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+.pasos span{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.1);border-radius:999px;padding:5px 12px 5px 5px;font-weight:600;font-size:14px}
+.pasos b{width:24px;height:24px;border-radius:50%;background:#fff;color:var(--pitch);display:grid;place-items:center;font-size:13px}
+
+/* catálogo */
+.panel{background:var(--card);border-radius:18px;box-shadow:0 2px 6px rgba(16,24,20,.05),0 10px 30px rgba(16,24,20,.06);border:1px solid var(--line)}
+.cat{margin-top:-46px;position:relative;padding:16px}
+.cat-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.cat-top h2{font-size:22px}
+.filtros{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.filtros button{flex:none;border:2px solid var(--line);background:#fff;border-radius:999px;min-height:40px;padding:0 14px;font-weight:600}
+.filtros button[aria-pressed=true]{background:var(--pitch);border-color:var(--pitch);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.prod{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#fff;transition:box-shadow .2s,border-color .2s}
+.prod.destacado{border-color:var(--red);box-shadow:0 0 0 3px rgba(226,58,44,.18)}
+.prod .foto{all:unset;cursor:zoom-in;display:block;background:radial-gradient(circle at 50% 55%,#e6efe8,#f7f9f6 70%);aspect-ratio:1/1;position:relative}
+.prod .foto img{width:100%;height:100%;object-fit:contain;padding:10px;filter:drop-shadow(0 10px 12px rgba(0,0,0,.18))}
+.prod .foto:focus-visible{outline:3px solid #ffd23f;outline-offset:-3px}
+.prod .info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod .eq{font-size:12.5px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.04em}
+.prod h3{font-family:Barlow,sans-serif;font-weight:700;font-size:17.5px;line-height:1.25}
+.prod .precio{font-family:"Alfa Slab One",serif;font-size:21px}
+.tallas{display:flex;flex-wrap:wrap;gap:6px}
+.tallas button{min-width:44px;min-height:42px;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:#fff;font-weight:700}
+.tallas button[aria-checked=true]{background:var(--pitch);border-color:var(--pitch);color:#fff}
+.prod .add{margin-top:auto;min-height:48px;border-radius:12px;border:0;background:var(--red);color:#fff;font-weight:700;font-size:16px}
+.prod .add.listo{background:var(--ok)}
+.prod .msg{font-size:13px;color:var(--red);font-weight:600;min-height:0;margin:-2px 0 0}
+.cargando{padding:40px 10px;text-align:center;color:var(--mut)}
+.cargando .sp{width:34px;height:34px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--pitch);margin:0 auto 10px;animation:g 1s linear infinite}
+@keyframes g{to{transform:rotate(360deg)}}
+.aviso{border-radius:14px;padding:14px;font-weight:600;background:#fff4f2;color:#a3261b;margin:6px 0}
+.aviso a{color:inherit}
+
+/* datos */
+#datos{padding:18px 16px;margin-top:18px}
+#datos h2{font-size:24px;margin-bottom:4px}
+.sub{color:var(--mut);margin:0 0 14px}
+.items{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.item img{width:60px;height:60px;object-fit:contain;background:var(--soft);border-radius:10px}
+.item h4{margin:0;font-size:15.5px}
+.item small{display:block;color:var(--mut);font-size:13.5px}
+.item .quitar{border:0;background:none;color:var(--red);font-weight:600;font-size:13.5px;padding:2px 0}
+.cant{display:flex;align-items:center;gap:6px}
+.cant button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:18px;font-weight:700;line-height:1}
+.vacio{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mut)}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:18px;margin:14px 2px 2px}
+.total b{font-family:"Alfa Slab One",serif;font-weight:400;font-size:22px}
+.nota-envio{font-size:13.5px;color:var(--mut);margin:0 2px}
+fieldset{border:0;margin:18px 0 0;padding:0}
+legend,.lab{font-weight:700;font-size:15px;margin-bottom:8px;padding:0;display:block}
+.lab em,legend em{font-style:normal;font-weight:500;color:var(--mut);font-size:13.5px}
+.campo{margin-top:14px}
+.inp{width:100%;min-height:50px;border:2px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;font-size:16px}
+.inp:focus{border-color:var(--pitch);outline:none}
+textarea.inp{min-height:76px;resize:vertical}
+.opts{display:grid;gap:8px}
+@media(min-width:620px){.opts.tres{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.opt{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:12px;background:#fff;font-weight:600;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--pitch);flex:none}
+.opt:has(input:checked){border-color:var(--pitch);background:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:44px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--pitch);border-color:var(--pitch);color:#fff}
+.chips.horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
+.ubi{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.ubi button{min-height:42px;border-radius:999px;border:2px solid var(--pitch);background:#fff;color:var(--pitch);font-weight:700;padding:0 14px}
+.ubi span{font-size:13.5px;font-weight:600;color:var(--mut)}
+.ubi span.ok{color:var(--ok)}
+.err{color:#b3261e;font-weight:700;font-size:14px;margin:6px 0 0}
+.mal .inp,.mal .opt,.mal.chips button{border-color:#e07a72}
+.trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.enviar{width:100%;min-height:56px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:700;font-size:18px;margin-top:18px}
+.enviar:disabled{opacity:.7}
+.legal{font-size:13px;color:var(--mut);text-align:center;margin:10px 0 0}
+#errGeneral:empty{display:none}
+
+/* barra del pedido */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:15;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+.barra.on{transform:none}
+.barra .wrap{display:flex;align-items:center;gap:12px;padding:0}
+.barra p{margin:0;flex:1;font-weight:600;line-height:1.25}
+.barra p b{display:block;font-family:"Alfa Slab One",serif;font-weight:400;font-size:19px}
+.barra a{min-height:50px;display:inline-flex;align-items:center;border-radius:12px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;padding:0 20px}
+
+/* listo */
+.listo{padding:26px 18px;text-align:center;margin-top:18px}
+.listo .ic{width:72px;height:72px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;margin:0 auto 12px}
+.listo h2{font-size:28px}
+.listo .num{display:inline-block;margin:10px 0 4px;background:var(--soft);border-radius:999px;padding:4px 14px;font-weight:700}
+.listo .res{text-align:left;max-width:460px;margin:14px auto 0;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.listo .res p{margin:3px 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid var(--line);background:#fff;color:var(--ink);max-width:460px;margin:12px auto 0}
+.btn.wa{background:#1f9d55;border-color:#1f9d55;color:#fff}
+footer{color:var(--mut);font-size:14px;text-align:center;padding:26px 0 120px}
+
+/* foto grande */
+.zoom{position:fixed;inset:0;z-index:40;background:rgba(6,14,9,.88);display:none;align-items:center;justify-content:center;padding:18px}
+.zoom.on{display:flex}
+.zoom img{max-width:100%;max-height:82vh;object-fit:contain;background:#fff;border-radius:16px;padding:10px}
+.zoom button{position:absolute;top:14px;right:14px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;font-size:24px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+ <a class="logo" href="#catalogo">Genes<span>Moda</span></a>
+ <a class="wa" id="navWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>WhatsApp</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+ <span class="tag">Delivery en Puerto Montt</span>
+ <h1>Haz tu pedido</h1>
+ <p>Elige tu camiseta y tu talla, y dinos qué día y a qué hora te acomoda recibirla. Te confirmamos por WhatsApp.</p>
+ <div class="pasos"><span><b>1</b>Elige</span><span><b>2</b>Tus datos</span><span><b>3</b>Te confirmamos</span></div>
+</div></header>
+
+<main class="wrap">
+ <section class="panel cat" id="catalogo" aria-labelledby="catTit">
+  <div class="cat-top"><h2 id="catTit">Camisetas</h2><div class="filtros" id="filtros" role="group" aria-label="Filtrar por equipo"></div></div>
+  <div id="grid" class="grid"><div class="cargando" style="grid-column:1/-1"><div class="sp"></div>Cargando camisetas…</div></div>
+ </section>
+
+ <section class="panel" id="datos" aria-labelledby="datTit">
+  <h2 id="datTit">Tu pedido</h2>
+  <p class="sub">Revisa tus camisetas y completa tus datos para enviarlo.</p>
+  <div class="items" id="items"></div>
+  <div class="total" id="total" hidden><span>Total camisetas</span><b id="totalTxt"></b></div>
+  <p class="nota-envio" id="notaEnvio" hidden>El costo del delivery o del envío se suma según tu sector y te lo confirmamos por WhatsApp.</p>
+
+  <form id="form" novalidate>
+   <div class="campo" id="cNombre"><label class="lab" for="nombre">Nombre y apellido</label><input class="inp" id="nombre" autocomplete="name" maxlength="60" placeholder="Ej. Camila Soto"></div>
+   <div class="campo" id="cTel"><label class="lab" for="tel">Teléfono con WhatsApp</label><input class="inp" id="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="9 1234 5678"></div>
+
+   <fieldset id="cEntrega"><legend>¿Cómo la recibes?</legend>
+    <div class="opts tres" id="entregas"></div>
+   </fieldset>
+   <div class="campo" id="cDir"><label class="lab" for="dir">Dirección y sector <em id="dirAyuda">(calle, número y sector)</em></label><input class="inp" id="dir" autocomplete="street-address" maxlength="200" placeholder="Ej. Av. Presidente Ibáñez 1234, Mirasol">
+    <div class="ubi" id="ubiBox"><button type="button" id="ubiBtn">Agregar mi ubicación</button><span id="ubiTxt">Así el repartidor llega directo.</span></div></div>
+
+   <fieldset id="cFecha"><legend>¿Qué día te acomoda?</legend>
+    <div class="chips" id="dias" role="group" aria-label="Día"></div>
+    <input class="inp" id="fecha" type="date" aria-label="Otro día" style="margin-top:8px;max-width:240px">
+   </fieldset>
+   <fieldset id="cHora"><legend>¿A qué hora? <em>(aproximada)</em></legend>
+    <div class="chips horas" id="horas" role="group" aria-label="Hora"></div>
+   </fieldset>
+
+   <fieldset id="cPago"><legend>¿Cómo pagas?</legend>
+    <div class="opts tres" id="pagos"></div>
+   </fieldset>
+   <div class="campo"><label class="lab" for="nota">Algo más <em>(opcional: nombre y número en la espalda, referencias…)</em></label><textarea class="inp" id="nota" maxlength="300"></textarea></div>
+   <div class="trampa" aria-hidden="true"><label for="web">No llenar</label><input id="web" tabindex="-1" autocomplete="off"></div>
+
+   <p class="err" id="errGeneral" role="alert"></p>
+   <button type="submit" class="enviar" id="enviar">Enviar pedido</button>
+   <p class="legal">Tu pedido nos llega al tiro. Te escribimos por WhatsApp para confirmar la hora y el pago. Tus datos se usan solo para tu entrega.</p>
+  </form>
+ </section>
+
+ <section class="panel listo" id="listo" hidden aria-live="polite">
+  <div class="ic"><svg viewBox="0 0 24 24" width="38" height="38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h2>¡Pedido recibido!</h2>
+  <div class="num" id="lNum"></div>
+  <p>Te escribimos por WhatsApp para confirmar el día, la hora y el pago.</p>
+  <div class="res" id="lRes"></div>
+  <a class="btn wa" id="lWa" href="#" target="_blank" rel="noopener">Avisar por WhatsApp</a>
+  <button type="button" class="btn" id="lOtro">Hacer otro pedido</button>
+ </section>
+</main>
+<footer>Genes Moda · Camisetas de fútbol en Puerto Montt</footer>
+
+<div class="barra" id="barra"><div class="wrap"><p><span id="bCant"></span><b id="bTot"></b></p><a href="#datos">Continuar</a></div></div>
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Foto de la camiseta"><img id="zImg" alt=""><button type="button" id="zX" aria-label="Cerrar">×</button></div>
+
+<script src="config.js"></script>
+<script>
+{
+// Tu WhatsApp del negocio (el mismo de tu página web)
+const WHATSAPP='56941241993';
+const ENTREGAS=['Delivery en Puerto Montt','Retiro en persona','Envío a otra ciudad o región'];
+const PAGOS=['Transferencia','Tarjeta con Mercado Pago','Efectivo al recibir'];
+const HORAS=['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00'];
+const DIAS_MAX=30;
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pesos=n=>'$'+Math.round(+n||0).toLocaleString('es-CL');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const[a,m,d]=String(s).split('-').map(Number);return new Date(a,(m||1)-1,d||1)};
+const addD=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const HOY=()=>iso(new Date());
+const fLargo=s=>parse(s).toLocaleDateString('es-CL',{weekday:'long',day:'numeric',month:'long'});
+const fCorto=s=>parse(s).toLocaleDateString('es-CL',{weekday:'short',day:'numeric'}).replace(/[.,]/g,'');
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const wa=msg=>'https://wa.me/'+WHATSAPP+(msg?'?text='+encodeURIComponent(msg):'');
+const FOTO=/^fotos\/[A-Za-z0-9._-]+\.(webp|jpg|jpeg|png)$/;
+const fotoDe=c=>c&&FOTO.test(c.foto||'')?c.foto:'icon-192.png';
+const API=typeof API_URL==='string'&&/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec/.test(API_URL.trim())?API_URL.trim():'';
+const inicio=Date.now();
+
+$('navWa').href=wa('Hola Genes Moda, tengo una consulta');
+
+async function api(accion,datos){
+ if(!API)throw Object.assign(new Error('sin_api'),{code:'sin_red'});
+ const ctrl=new AbortController(),t=setTimeout(()=>ctrl.abort(),25000);
+ let r;
+ try{r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({accion,...datos}),signal:ctrl.signal,redirect:'follow'})}
+ catch{throw Object.assign(new Error('red'),{code:'sin_red'})}
+ finally{clearTimeout(t)}
+ let j;try{j=await r.json()}catch{throw Object.assign(new Error('resp'),{code:'sin_red'})}
+ if(!j||!j.ok)throw Object.assign(new Error(j?.error||'servidor'),{code:j?.error||'servidor',campo:j?.campo});
+ return j;
+}
+
+/* ---------- catálogo ---------- */
+let CAT=[],filtro='Todas';
+let carro=[];try{carro=JSON.parse(localStorage.getItem('gm-pedido-web')||'[]')}catch{}
+const guardarCarro=()=>{try{localStorage.setItem('gm-pedido-web',JSON.stringify(carro))}catch{}};
+const elegida={};
+const pedidoDe=new URLSearchParams(location.search).get('c')||'';
+
+function pintarFiltros(){
+ const eqs=['Todas',...new Set(CAT.map(c=>c.equipo).filter(Boolean))];
+ $('filtros').hidden=eqs.length<3;
+ $('filtros').innerHTML=eqs.map(e=>`<button type="button" data-eq="${esc(e)}" aria-pressed="${e===filtro}">${esc(e)}</button>`).join('');
+}
+function pintarCatalogo(){
+ const vis=CAT.filter(c=>filtro==='Todas'||c.equipo===filtro);
+ $('grid').innerHTML=vis.map(c=>`<article class="prod${c.id===pedidoDe?' destacado':''}" id="p-${esc(c.id)}">
+  <button type="button" class="foto" data-zoom="${esc(c.id)}" aria-label="Ver más grande: ${esc(c.nombre)}"><img src="${esc(fotoDe(c))}" alt="${esc(c.nombre)}" loading="lazy" decoding="async"></button>
+  <div class="info">${c.equipo?`<span class="eq">${esc(c.equipo)}</span>`:''}<h3>${esc(c.nombre)}</h3>
+   <span class="precio">${c.precio?pesos(c.precio):'Consultar'}</span>
+   <div class="tallas" role="radiogroup" aria-label="Talla de ${esc(c.nombre)}">${c.tallas.map(t=>`<button type="button" role="radio" data-id="${esc(c.id)}" data-talla="${esc(t)}" aria-checked="${elegida[c.id]===t}">${esc(t)}</button>`).join('')}</div>
+   <p class="msg" id="m-${esc(c.id)}"></p>
+   <button type="button" class="add" data-add="${esc(c.id)}">Agregar a mi pedido</button>
+  </div></article>`).join('')||'<div class="cargando" style="grid-column:1/-1">No hay camisetas en este grupo.</div>';
+}
+async function cargarCatalogo(){
+ let guardado=null;try{guardado=JSON.parse(localStorage.getItem('gm-catalogo')||'null')}catch{}
+ if(Array.isArray(guardado)&&guardado.length){CAT=guardado;pintarFiltros();pintarCatalogo()}
+ try{
+  const j=await api('catalogo');
+  CAT=(j.catalogo||[]).filter(c=>c&&c.id&&c.nombre);
+  try{localStorage.setItem('gm-catalogo',JSON.stringify(CAT))}catch{}
+  carro=carro.filter(it=>CAT.some(c=>c.id===it.id));guardarCarro();
+  pintarFiltros();pintarCatalogo();pintarCarro();
+  if(!CAT.length)$('grid').innerHTML=`<div class="aviso" style="grid-column:1/-1">Estamos actualizando el catálogo. Escríbenos por <a href="${esc(wa('Hola Genes Moda, quiero hacer un pedido'))}" target="_blank" rel="noopener">WhatsApp</a> y te atendemos al tiro.</div>`;
+  if(pedidoDe&&$('p-'+pedidoDe))setTimeout(()=>$('p-'+pedidoDe).scrollIntoView({block:'center'}),200);
+ }catch{
+  if(!CAT.length)$('grid').innerHTML=`<div class="aviso" style="grid-column:1/-1">No pudimos cargar las camisetas. Revisa tu señal y vuelve a abrir esta página, o escríbenos por <a href="${esc(wa('Hola Genes Moda, quiero hacer un pedido'))}" target="_blank" rel="noopener">WhatsApp</a>.</div>`;
+ }
+}
+$('filtros').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filtro=b.dataset.eq;pintarFiltros();pintarCatalogo()});
+$('grid').addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.talla!=null){elegida[t.dataset.id]=t.dataset.talla;t.parentElement.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',b===t));$('m-'+t.dataset.id).textContent='';return}
+ if(t.dataset.add){
+  const id=t.dataset.add,c=CAT.find(x=>x.id===id);if(!c)return;
+  if(!elegida[id]){$('m-'+id).textContent='Elige tu talla primero.';return}
+  const ex=carro.find(x=>x.id===id&&x.talla===elegida[id]);
+  if(ex)ex.cant=Math.min(10,ex.cant+1);else carro.push({id,talla:elegida[id],cant:1});
+  guardarCarro();pintarCarro();
+  t.classList.add('listo');t.textContent='✓ Agregada (talla '+elegida[id]+')';
+  setTimeout(()=>{t.classList.remove('listo');t.textContent='Agregar a mi pedido'},1800);
+  return;
+ }
+ if(t.dataset.zoom){const c=CAT.find(x=>x.id===t.dataset.zoom);if(!c)return;$('zImg').src=fotoDe(c);$('zImg').alt=c.nombre;$('zoom').classList.add('on');$('zX').focus()}
+});
+const cerrarZoom=()=>$('zoom').classList.remove('on');
+$('zX').onclick=cerrarZoom;$('zoom').addEventListener('click',e=>{if(e.target.id==='zoom')cerrarZoom()});
+addEventListener('keydown',e=>{if(e.key==='Escape')cerrarZoom()});
+
+/* ---------- tu pedido ---------- */
+const lineas=()=>carro.map(it=>({...it,c:CAT.find(c=>c.id===it.id)})).filter(x=>x.c);
+const totalCarro=()=>lineas().reduce((s,x)=>s+(x.c.precio||0)*x.cant,0);
+function pintarCarro(){
+ const ls=lineas(),n=ls.reduce((s,x)=>s+x.cant,0);
+ $('items').innerHTML=ls.length?ls.map((x,i)=>`<div class="item"><img src="${esc(fotoDe(x.c))}" alt="">
+  <div><h4>${esc(x.c.nombre)}</h4><small>Talla ${esc(x.talla)} · ${x.c.precio?pesos(x.c.precio):'Consultar'} c/u</small><button type="button" class="quitar" data-quitar="${i}">Quitar</button></div>
+  <div class="cant"><button type="button" data-mas="${i}" data-d="-1" aria-label="Una menos">−</button><b>${x.cant}</b><button type="button" data-mas="${i}" data-d="1" aria-label="Una más">+</button></div></div>`).join(''):`<div class="vacio">Todavía no eliges camisetas. <a href="#catalogo">Ver camisetas</a></div>`;
+ $('total').hidden=$('notaEnvio').hidden=!ls.length;$('totalTxt').textContent=pesos(totalCarro());
+ $('bCant').textContent=n+(n===1?' camiseta':' camisetas');$('bTot').textContent=pesos(totalCarro());
+ actualizarBarra();
+}
+$('items').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ const ls=lineas();
+ if(t.dataset.quitar!=null){const x=ls[+t.dataset.quitar];carro=carro.filter(it=>!(it.id===x.id&&it.talla===x.talla))}
+ else if(t.dataset.mas!=null){const x=ls[+t.dataset.mas];const it=carro.find(i=>i.id===x.id&&i.talla===x.talla);it.cant=Math.max(0,Math.min(10,it.cant+ +t.dataset.d));if(!it.cant)carro=carro.filter(i=>i!==it)}
+ else return;
+ guardarCarro();pintarCarro()});
+let datosVisible=false;
+function actualizarBarra(){$('barra').classList.toggle('on',carro.length>0&&!datosVisible&&$('listo').hidden)}
+new IntersectionObserver(es=>{datosVisible=es[0].isIntersecting;actualizarBarra()},{threshold:.05}).observe($('datos'));
+
+/* ---------- formulario ---------- */
+let entrega='',pago='',fecha='',hora='',ubic='';
+const radios=(cont,nombre,lista)=>{$(cont).innerHTML=lista.map(v=>`<label class="opt"><input type="radio" name="${nombre}" value="${esc(v)}">${esc(v)}</label>`).join('')};
+radios('entregas','entrega',ENTREGAS);radios('pagos','pago',PAGOS);
+$('entregas').addEventListener('change',e=>{entrega=e.target.value;limpiarErr('cEntrega');
+ const retiro=entrega==='Retiro en persona',envio=entrega==='Envío a otra ciudad o región';
+ $('cDir').hidden=retiro;$('ubiBox').hidden=envio;
+ $('dirAyuda').textContent=envio?'(ciudad, dirección o sucursal)':'(calle, número y sector)';
+ $('cFecha').querySelector('legend').firstChild.textContent=retiro?'¿Qué día lo retiras? ':envio?'¿Qué día lo despachamos? ':'¿Qué día te acomoda? '});
+$('pagos').addEventListener('change',e=>{pago=e.target.value;limpiarErr('cPago')});
+function pintarDias(){const h=HOY(),ds=[0,1,2,3,4,5,6].map(i=>addD(h,i));
+ $('dias').innerHTML=ds.map((d,i)=>`<button type="button" data-dia="${d}" aria-pressed="${fecha===d}">${i===0?'Hoy':i===1?'Mañana':esc(cap(fCorto(d)))}</button>`).join('');
+ $('fecha').min=h;$('fecha').max=addD(h,DIAS_MAX);$('fecha').value=fecha&&!ds.includes(fecha)?fecha:''}
+function pintarHoras(){$('horas').innerHTML=HORAS.map(t=>`<button type="button" data-hora="${t}" aria-pressed="${hora===t}">${t}</button>`).join('')}
+$('dias').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fecha=b.dataset.dia;pintarDias();limpiarErr('cFecha')});
+$('fecha').addEventListener('change',e=>{fecha=e.target.value;pintarDias();limpiarErr('cFecha')});
+$('horas').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hora=b.dataset.hora;pintarHoras();limpiarErr('cHora')});
+pintarDias();pintarHoras();
+$('ubiBtn').onclick=()=>{
+ if(!navigator.geolocation){$('ubiTxt').textContent='Tu teléfono no permite compartir la ubicación aquí. Escribe bien la dirección.';return}
+ $('ubiTxt').className='';$('ubiTxt').textContent='Buscando tu ubicación…';
+ navigator.geolocation.getCurrentPosition(p=>{ubic=p.coords.latitude.toFixed(6)+','+p.coords.longitude.toFixed(6);$('ubiTxt').className='ok';$('ubiTxt').textContent='✓ Ubicación agregada';$('ubiBtn').textContent='Actualizar ubicación'},
+  ()=>{$('ubiTxt').textContent='No se pudo tomar la ubicación. Escribe bien la dirección y el sector.'},{enableHighAccuracy:true,timeout:15000});
+};
+function limpiarErr(id){const el=$(id);if(!el)return;el.classList.remove('mal');const m=el.querySelector('.err');if(m)m.remove()}
+function marcar(id,texto){const el=$(id);el.classList.add('mal');if(!el.querySelector('.err')){const p=document.createElement('p');p.className='err';p.textContent=texto;el.appendChild(p)}}
+['nombre','tel','dir'].forEach(i=>$(i).addEventListener('input',()=>limpiarErr(i==='nombre'?'cNombre':i==='tel'?'cTel':'cDir')));
+
+function revisar(){
+ const errores=[];
+ const nombre=$('nombre').value.trim(),tel=$('tel').value.replace(/\D/g,''),dir=$('dir').value.trim();
+ if(!lineas().length)errores.push(['items','Elige al menos una camiseta.']);
+ if(nombre.length<2)errores.push(['cNombre','Escribe tu nombre.']);
+ if(tel.length<8||tel.length>12)errores.push(['cTel','Escribe tu teléfono, por ejemplo 9 1234 5678.']);
+ if(!entrega)errores.push(['cEntrega','Elige cómo la recibes.']);
+ if(entrega&&entrega!=='Retiro en persona'&&dir.length<4)errores.push(['cDir','Escribe tu dirección y sector.']);
+ if(!fecha)errores.push(['cFecha','Elige un día.']);
+ if(!hora)errores.push(['cHora','Elige una hora.']);
+ if(!pago)errores.push(['cPago','Elige cómo pagas.']);
+ return errores;
+}
+function mensajeWa(numero){
+ const ls=lineas();
+ return `Hola Genes Moda, ${numero?'acabo de hacer el pedido N° '+numero:'quiero hacer este pedido'}:\n\n`+
+  ls.map((x,i)=>`${i+1}) ${x.c.nombre} · Talla ${x.talla} · x${x.cant}`).join('\n')+
+  `\n\nTotal camisetas: ${pesos(totalCarro())} (+ envío según sector)\nNombre: ${$('nombre').value.trim()}\nEntrega: ${entrega}${entrega!=='Retiro en persona'?'\nDirección: '+$('dir').value.trim():''}\nDía: ${fecha?cap(fLargo(fecha)):''}, ${hora}\nPago: ${pago}`;
+}
+const MSJ={muchos:'Ya recibimos varios pedidos desde este teléfono en la última hora. Si quieres agregar algo, escríbenos por WhatsApp.',lleno:'En este momento no podemos recibir más pedidos por aquí. Mándanos tu pedido por WhatsApp y te atendemos igual.',sin_red:'No se pudo enviar. Revisa tu señal y toca Enviar pedido otra vez, o mándalo por WhatsApp.'};
+const CAMPO={nombre:'cNombre',telefono:'cTel',entrega:'cEntrega',direccion:'cDir',fecha:'cFecha',hora:'cHora',pago:'cPago'};
+$('form').addEventListener('submit',async e=>{
+ e.preventDefault();const b=$('enviar');if(b.disabled)return;
+ $('errGeneral').textContent='';
+ const errores=revisar();
+ errores.forEach(([id,t])=>id==='items'?null:marcar(id,t));
+ if(errores.length){
+  if(errores[0][0]==='items'){$('errGeneral').textContent=errores[0][1];$('catalogo').scrollIntoView({block:'start'})}
+  else $(errores[0][0]).scrollIntoView({block:'center'});
+  return;
+ }
+ b.disabled=true;b.textContent='Enviando…';
+ try{
+  const j=await api('pedidoPublico',{nombre:$('nombre').value.trim(),telefono:$('tel').value,entrega,direccion:$('dir').value.trim(),ubicacion:entrega==='Delivery en Puerto Montt'?ubic:'',pago,fecha,hora,nota:$('nota').value.trim(),items:carro.map(i=>({id:i.id,talla:i.talla,cant:i.cant})),web:$('web').value,t:Date.now()-inicio});
+  mostrarListo(j.numero);
+ }catch(err){
+  if(err.code==='datos'&&CAMPO[err.campo]){marcar(CAMPO[err.campo],'Revisa este dato.');$(CAMPO[err.campo]).scrollIntoView({block:'center'})}
+  else if(err.code==='datos'){$('errGeneral').textContent='Una de las camisetas ya no está disponible en esa talla. Revisa tu pedido.';cargarCatalogo()}
+  else{const msg=MSJ[err.code]||MSJ.sin_red;$('errGeneral').innerHTML=esc(msg)+` <a href="${esc(wa(mensajeWa('')))}" target="_blank" rel="noopener">Mandar por WhatsApp</a>`}
+ }
+ b.disabled=false;b.textContent='Enviar pedido';
+});
+function mostrarListo(numero){
+ $('lNum').textContent='Pedido N° '+numero;
+ const ls=lineas();
+ $('lRes').innerHTML=ls.map(x=>`<p><b>${esc(x.c.nombre)}</b> · Talla ${esc(x.talla)} · x${x.cant}</p>`).join('')+
+  `<p>Total camisetas: <b>${esc(pesos(totalCarro()))}</b></p><p>${esc(cap(fLargo(fecha)))}, ${esc(hora)} · ${esc(entrega)}</p>`;
+ $('lWa').href=wa(mensajeWa(numero));
+ $('datos').hidden=true;$('catalogo').hidden=true;$('listo').hidden=false;
+ carro=[];guardarCarro();actualizarBarra();
+ scrollTo(0,0);
+}
+$('lOtro').onclick=()=>{location.href=location.pathname};
+
+/* ---------- arranque ---------- */
+pintarCarro();
+cargarCatalogo();
+}
+</script>
+</body>
+</html>
