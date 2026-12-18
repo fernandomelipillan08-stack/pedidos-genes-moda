@@ -1,7 +1,7 @@
 // Permite instalar la app y abrirla sin señal (muestra lo último que viste).
 // Si cambias la app, sube el número de versión para que los teléfonos la actualicen.
-const VERSION = 'gm-pedidos-v1';
-const ARCHIVOS = ['./', './index.html', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
+const VERSION = 'gm-pedidos-v2';
+const ARCHIVOS = ['./', './index.html', './pedido.html', './config.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)));
@@ -17,9 +17,10 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  const respaldo = u.pathname.endsWith('pedido.html') ? './pedido.html' : './index.html';
   e.respondWith(
     fetch(e.request)
-      .then(r => { const cp = r.clone(); caches.open(VERSION).then(c => c.put(e.request, cp)); return r; })
-      .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('./index.html')))
+      .then(r => { if (r.ok) { const cp = r.clone(); caches.open(VERSION).then(c => c.put(e.request, cp)); } return r; })
+      .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match(respaldo)))
   );
 });
